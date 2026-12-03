@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
+<title>Quote Poster Maker | BIDYUTSCREATIONS</title>
+<style>
+:root{--bg:#0b1020;--panel:#141c30;--panel2:#1b2740;--text:#edf2ff;--muted:#9eabc5;--line:#2b3854;--accent:#8b7cff;--accent2:#42d6bd}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 10% 0%,#20264a 0,#0b1020 42%);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:25px 18px 18px;text-align:center}
+.brand{font-size:12px;letter-spacing:3px;color:#b9b1ff;font-weight:800}
+h1{font-size:clamp(26px,4vw,40px);margin:9px 0 6px;letter-spacing:-1px}
+header p{margin:0;color:var(--muted);font-size:14px}
+.wrap{width:min(1250px,94%);margin:0 auto 40px;display:grid;grid-template-columns:minmax(300px,410px) minmax(0,1fr);gap:20px;align-items:start}
+.panel{background:rgba(20,28,48,.94);border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:0 18px 50px #0003}
+.panel h2{font-size:17px;margin:0 0 15px}
+.field{margin-bottom:13px}
+label{display:block;font-size:12px;font-weight:700;color:#c4cde0;margin-bottom:6px}
+input,select,textarea{width:100%;background:#0d1528;color:var(--text);border:1px solid #35425f;border-radius:10px;padding:10px 11px;font:inherit;font-size:14px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #8b7cff22}
+textarea{resize:vertical;min-height:100px;line-height:1.5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.colorrow{display:flex;align-items:center;gap:9px}
+input[type=color]{width:45px;height:39px;padding:3px;cursor:pointer}
+input[type=range]{padding:0;accent-color:var(--accent)}
+input[type=file]{font-size:12px;padding:8px}
+.small{font-size:11px;color:var(--muted);line-height:1.5}
+hr{border:0;border-top:1px solid var(--line);margin:17px 0}
+.btn{border:0;border-radius:10px;padding:11px 14px;font-weight:800;cursor:pointer;font-size:13px;transition:.2s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.primary{background:linear-gradient(135deg,#8b7cff,#5e8dff);color:white}
+.secondary{background:#263451;color:#edf2ff;border:1px solid #3b4b6b}
+.accent{background:#173d3a;color:#8cf1df;border:1px solid #27685f}
+.full{width:100%}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.preview-panel{position:sticky;top:14px}
+.preview-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
+.preview-head h2{margin:0}
+#canvasHolder{background:repeating-conic-gradient(#1d2940 0% 25%,#172238 0% 50%) 50%/22px 22px;border:1px solid #35425f;border-radius:14px;padding:18px;display:flex;justify-content:center;align-items:center;min-height:430px;overflow:hidden}
+canvas{display:block;max-width:100%;height:auto;max-height:72vh;box-shadow:0 15px 45px #0008;border-radius:3px}
+.template-list{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.template{background:#0d1528;border:1px solid #35425f;border-radius:10px;padding:9px 5px;color:#dce4f5;cursor:pointer;font-size:11px;font-weight:700}
+.template.active{border:2px solid var(--accent);background:#28264a;color:white}
+.swatch{height:26px;border-radius:6px;margin-bottom:6px}
+footer{text-align:center;padding:10px 15px 28px;color:#8492ad;font-size:12px}
+footer strong{color:#c8c1ff}
+@media(max-width:850px){.wrap{grid-template-columns:1fr}.preview-panel{position:static;grid-row:1}.panel{padding:15px}#canvasHolder{min-height:300px}canvas{max-height:62vh}}
+@media(max-width:430px){.grid2{gap:8px}.template-list{grid-template-columns:repeat(2,1fr)}#canvasHolder{padding:9px}.actions{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">BIDYUTSCREATIONS · CREATE • INSPIRE • GROW</div>
+  <h1>Quote Poster Maker</h1>
+  <p>Turn your words into beautiful posters — English, অসমীয়া and हिन्दी.</p>
+</header>
+
+<main class="wrap">
+<section class="panel">
+  <h2>✍️ Your Quote</h2>
+  <div class="field">
+    <label for="quote">QUOTE / MAIN TEXT</label>
+    <textarea id="quote" maxlength="420">Great things begin with a small step. Keep moving forward.</textarea>
+  </div>
+  <div class="grid2">
+    <div class="field"><label for="author">AUTHOR / CREDIT</label><input id="author" maxlength="70" value="Bidyut Kalita"></div>
+    <div class="field"><label for="tagline">SMALL HEADING</label><input id="tagline" maxlength="55" value="A THOUGHT TO REMEMBER"></div>
+  </div>
+  <div class="field"><label for="signature">PAGE NAME / SIGNATURE</label><input id="signature" maxlength="55" value="BIDYUTSCREATIONS"></div>
+  <div class="grid2">
+    <div class="field"><label for="language">LANGUAGE LABEL</label>
+      <select id="language"><option value="none">No label</option><option value="English">English</option><option value="অসমীয়া">অসমীয়া</option><option value="हिन्दी">हिन्दी</option></select>
+    </div>
+    <div class="field"><label for="size">POSTER SIZE</label>
+      <select id="size"><option value="square">Instagram Square · 1:1</option><option value="portrait" selected>Portrait · 4:5</option><option value="story">Story / Reel · 9:16</option><option value="landscape">Landscape · 16:9</option><option value="facebook">Facebook Post · 1200×630</option></select>
+    </div>
+  </div>
+  <hr>
+  <h2>🎨 Choose a Style</h2>
+  <div class="template-list" id="templates">
+    <button class="template active" data-template="midnight"><div class="swatch" style="background:linear-gradient(135deg,#101528,#39436a)"></div>Midnight</button>
+    <button class="template" data-template="gold"><div class="swatch" style="background:linear-gradient(135deg,#17120c,#b68a43)"></div>Luxury Gold</button>
+    <button class="template" data-template="sunset"><div class="swatch" style="background:linear-gradient(135deg,#ff9a72,#7c3f80)"></div>Sunset</button>
+    <button class="template" data-template="forest"><div class="swatch" style="background:linear-gradient(135deg,#102f2b,#7b9b71)"></div>Forest</button>
+    <button class="template" data-template="paper"><div class="swatch" style="background:linear-gradient(135deg,#f3e9d5,#c9b58e)"></div>Classic Paper</button>
+    <button class="template" data-template="ocean"><div class="swatch" style="background:linear-gradient(135deg,#082b49,#3a9bb2)"></div>Ocean</button>
+    <button class="template" data-template="rose"><div class="swatch" style="background:linear-gradient(135deg,#4b1e35,#dc8299)"></div>Rose</button>
+    <button class="template" data-template="minimal"><div class="swatch" style="background:linear-gradient(135deg,#f4f4f0,#bfc4c8)"></div>Minimal</button>
+  </div>
+  <hr>
+  <h2>⚙️ Customise</h2>
+  <div class="grid2">
+    <div class="field"><label for="font">FONT STYLE</label><select id="font"><option value="Georgia">Elegant Serif</option><option value="Arial">Clean Sans</option><option value="Trebuchet MS">Modern</option><option value="Impact">Bold Display</option><option value="sans-serif">System Sans</option></select></div>
+    <div class="field"><label for="align">TEXT ALIGNMENT</label><select id="align"><option value="center">Center</option><option value="left">Left</option><option value="right">Right</option></select></div>
+  </div>
+  <div class="grid2">
+    <div class="field"><label for="textColor">TEXT COLOUR</label><div class="colorrow"><input type="color" id="textColor" value="#ffffff"><span class="small">Quote and author</span></div></div>
+    <div class="field"><label for="accentColor">ACCENT COLOUR</label><div class="colorrow"><input type="color" id="accentColor" value="#d8bd83"><span class="small">Lines and details</span></div></div>
+  </div>
+  <div class="field"><label for="fontSize">QUOTE SIZE <span id="fontSizeValue">54</span></label><input type="range" id="fontSize" min="24" max="90" value="54"></div>
+  <div class="field"><label for="overlay">BACKGROUND OVERLAY <span id="overlayValue">25%</span></label><input type="range" id="overlay" min="0" max="75" value="25"></div>
+  <div class="field"><label for="background">CUSTOM BACKGROUND IMAGE</label><input type="file" id="background" accept="image/*"><div class="small">Choose a photo from your device. It stays in this browser session and is not uploaded.</div></div>
+  <div class="actions" style="margin-top:15px">
+    <button class="btn secondary" id="randomQuote">✦ Try a Quote</button>
+    <button class="btn secondary" id="reset">↺ Reset Design</button>
+  </div>
+  <hr>
+  <div class="actions">
+    <button class="btn primary" id="download">⬇ Download PNG</button>
+    <button class="btn accent" id="print">▣ Print / Save PDF</button>
+  </div>
+  <p class="small" style="margin:11px 0 0">Tip: For Assamese or Hindi text, your device's installed language fonts help produce the best result. Downloaded poster is generated directly in your browser.</p>
+</section>
+
+<section class="panel preview-panel">
+  <div class="preview-head"><h2>🖼️ Live Poster Preview</h2><span class="small" id="dimension">1080 × 1350</span></div>
+  <div id="canvasHolder"><canvas id="poster" width="1080" height="1350"></canvas></div>
+  <p class="small" style="text-align:center;margin:12px 0 0">Your poster updates as you edit the text and design settings.</p>
+</section>
+</main>
+<footer>Made with creativity by <strong>BIDYUTSCREATIONS</strong><br>Created by Bidyut Kalita · Create • Inspire • Grow</footer>
+
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const canvas = $("poster"), ctx = canvas.getContext("2d");
+const templates = {
+ midnight:{a:"#101528",b:"#39436a",text:"#ffffff",accent:"#d8bd83"},
+ gold:{a:"#17120c",b:"#75552c",text:"#fff4d9",accent:"#e4bd70"},
+ sunset:{a:"#ff9a72",b:"#7c3f80",text:"#fffaf2",accent:"#ffe0a8"},
+ forest:{a:"#102f2b",b:"#7b9b71",text:"#f4ffe9",accent:"#d6e6ad"},
+ paper:{a:"#f3e9d5",b:"#c9b58e",text:"#332b22",accent:"#8c6540"},
+ ocean:{a:"#082b49",b:"#3a9bb2",text:"#f3fcff",accent:"#9ce5ec"},
+ rose:{a:"#4b1e35",b:"#dc8299",text:"#fff4f6",accent:"#ffd2df"},
+ minimal:{a:"#f4f4f0",b:"#bfc4c8",text:"#20252b",accent:"#6d7782"}
+};
+let currentTemplate="midnight", customImage=null;
+const quotes=[
+{q:"Your future is created by what you do today, not tomorrow.",a:"Unknown"},
+{q:"Small steps every day lead to big changes.",a:"Unknown"},
+{q:"Believe in your journey, even when the road is difficult.",a:"Unknown"},
+{q:"সপোন দেখাই নহয়, সপোন পূৰণৰ বাবে আগবাঢ়ি যোৱাটোহে আচল কথা।",a:"বিদ্যুৎ কলিতা"},
+{q:"हर नई सुबह एक नई शुरुआत का अवसर लेकर आती है।",a:"अज्ञात"},
+{q:"Be patient. Great things take time.",a:"Unknown"},
+{q:"নিজৰ ওপৰত বিশ্বাস ৰাখক। প্ৰতিটো সৰু খোজেই আপোনাক লক্ষ্যৰ ওচৰলৈ লৈ যায়।",a:"অজ্ঞাত"}
+];
+const sizeMap={square:[1080,1080],portrait:[1080,1350],story:[1080,1920],landscape:[1920,1080],facebook:[1200,630]};
+const fields=["quote","author","tagline","signature","language","size","font","align","textColor","accentColor","fontSize","overlay"];
+function getVal(id){return $(id).value}
+function roundedRect(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,r,r);ctx.stroke()}
+function wrapText(text,maxWidth,font){ctx.font=font;const words=text.split(/\s+/);let lines=[],line="";for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);return lines}
+function draw(){
+ const [W,H]=sizeMap[getVal("size")];canvas.width=W;canvas.height=H;
+ $("dimension").textContent=`${W} × ${H}`;
+ const t=templates[currentTemplate], overlay=Number(getVal("overlay"))/100;
+ if(customImage){
+   const iw=customImage.width,ih=customImage.height,scale=Math.max(W/iw,H/ih),sw=W/scale,sh=H/scale;
+   ctx.drawImage(customImage,(iw-sw)/2,(ih-sh)/2,sw,sh,0,0,W,H);
+ }else{
+   const grad=ctx.createLinearGradient(0,0,W,H);grad.addColorStop(0,t.a);grad.addColorStop(1,t.b);ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+ }
+ ctx.fillStyle=`rgba(0,0,0,${overlay})`;ctx.fillRect(0,0,W,H);
+ const min=Math.min(W,H),pad=min*.105;
+ // subtle decorative frame
+ ctx.strokeStyle=getVal("accentColor");ctx.globalAlpha=.85;ctx.lineWidth=Math.max(2,min*.002);
+ ctx.strokeRect(pad*.55,pad*.55,W-pad*1.1,H-pad*1.1);
+ ctx.globalAlpha=1;
+ const align=getVal("align"),x=align==="left"?pad*1.35:align==="right"?W-pad*1.35:W/2;
+ ctx.textAlign=align;ctx.textBaseline="middle";
+ const accent=getVal("accentColor"),color=getVal("textColor"),font=getVal("font");
+ let y=H*.24;
+ if(getVal("language")!=="none"){
+  ctx.fillStyle=accent;ctx.font=`700 ${Math.max(20,min*.022)}px ${font}`;ctx.fillText(getVal("language"),x,y);y+=min*.065;
+ }
+ if(getVal("tagline").trim()){
+  ctx.fillStyle=accent;ctx.font=`700 ${Math.max(15,min*.018)}px ${font}`;ctx.letterSpacing="3px";ctx.fillText(getVal("tagline").toUpperCase(),x,y);ctx.letterSpacing="0px";y+=min*.085;
+ }
+ // divider above quote
+ ctx.strokeStyle=accent;ctx.lineWidth=Math.max(2,min*.003);ctx.beginPath();ctx.moveTo(W/2-min*.09,y);ctx.lineTo(W/2+min*.09,y);ctx.stroke();y+=min*.095;
+ const quote=getVal("quote").trim()||"Your quote goes here.";
+ const fontSize=Number(getVal("fontSize"))*(min/1080);
+ const quoteFont=`600 ${fontSize}px "${font}"`;
+ const maxWidth=W-pad*2.1,lines=wrapText(quote,maxWidth,quoteFont);
+ const lineHeight=fontSize*1.32,total=lines.length*lineHeight;
+ let qY=Math.max(y,(H-total)*.49);
+ ctx.fillStyle=color;ctx.font=quoteFont;ctx.textAlign=align;
+ lines.forEach(line=>{ctx.fillText(line,x,qY);qY+=lineHeight});
+ let bottom=Math.min(H*.78,qY+min*.12);
+ if(getVal("author").trim()){
+  ctx.fillStyle=accent;ctx.font=`700 ${Math.max(22,min*.027)}px ${font}`;ctx.fillText("— "+getVal("author").trim(),x,bottom);bottom+=min*.09;
+ }
+ // bottom signature
+ ctx.strokeStyle=accent;ctx.globalAlpha=.7;ctx.lineWidth=Math.max(1,min*.0015);ctx.beginPath();ctx.moveTo(W*.38,H*.86);ctx.lineTo(W*.62,H*.86);ctx.stroke();ctx.globalAlpha=1;
+ ctx.fillStyle=color;ctx.globalAlpha=.9;ctx.font=`700 ${Math.max(16,min*.018)}px Arial`;ctx.textAlign="center";ctx.fillText(getVal("signature").trim()||" ",W/2,H*.895);ctx.globalAlpha=1;
+ ctx.fillStyle=accent;ctx.font=`${Math.max(12,min*.012)}px Arial`;ctx.fillText("CREATE  •  INSPIRE  •  GROW",W/2,H*.925);
+}
+fields.forEach(id=>$(id).addEventListener("input",()=>{if(id==="fontSize")$("fontSizeValue").textContent=getVal(id);if(id==="overlay")$("overlayValue").textContent=getVal(id)+"%";draw()}));
+$("templates").addEventListener("click",e=>{const b=e.target.closest("[data-template]");if(!b)return;currentTemplate=b.dataset.template;document.querySelectorAll(".template").forEach(x=>x.classList.toggle("active",x===b));$("textColor").value=templates[currentTemplate].text;$("accentColor").value=templates[currentTemplate].accent;draw()});
+$("background").addEventListener("change",e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith("image/")){alert("Please choose an image file.");return}const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{customImage=img;draw()};img.src=reader.result};reader.readAsDataURL(file)});
+$("randomQuote").addEventListener("click",()=>{const item=quotes[Math.floor(Math.random()*quotes.length)];$("quote").value=item.q;$("author").value=item.a;draw()});
+$("reset").addEventListener("click",()=>{ $("quote").value="Great things begin with a small step. Keep moving forward.";$("author").value="Bidyut Kalita";$("tagline").value="A THOUGHT TO REMEMBER";$("signature").value="BIDYUTSCREATIONS";$("language").value="none";$("size").value="portrait";$("font").value="Georgia";$("align").value="center";$("fontSize").value=54;$("overlay").value=25;$("fontSizeValue").textContent="54";$("overlayValue").textContent="25%";customImage=null;$("background").value="";currentTemplate="midnight";document.querySelectorAll(".template").forEach(x=>x.classList.toggle("active",x.dataset.template==="midnight"));$("textColor").value=templates.midnight.text;$("accentColor").value=templates.midnight.accent;draw()});
+$("download").addEventListener("click",()=>{draw();const link=document.createElement("a");link.download="BIDYUTSCREATIONS-quote-poster.png";link.href=canvas.toDataURL("image/png");link.click()});
+$("print").addEventListener("click",()=>{draw();const data=canvas.toDataURL("image/png");const win=window.open("","_blank");if(!win){alert("Please allow pop-ups to print or save as PDF.");return}win.document.write(`<!DOCTYPE html><html><head><title>Quote Poster</title><style>@page{margin:0}html,body{margin:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center}img{max-width:100%;max-height:100%;object-fit:contain}</style></head><body><img src="${data}" onload="setTimeout(()=>window.print(),300)"></body></html>`);win.document.close()});
+draw();
+})();
+</script>
+</body>
+</html>
